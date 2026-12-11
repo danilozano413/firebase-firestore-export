@@ -6,7 +6,7 @@ The file can be restored with [firebase-firestore-import](https://github.com/dan
 
 ## Install
 
-Requires Node.js 20+ and `firebase-admin` 12+ (peer dependency).
+Requires Node.js 22.23+ and `firebase-admin` 12+ (peer dependency).
 
 ```bash
 npm install github:danilozano413/firebase-firestore-export firebase-admin
