@@ -42,15 +42,15 @@ await exportFirestoreToFile('firestore.json', { projectId: 'my-project' });
 const data = await exportFirestore({ app, collections: ['users', 'users/ana/orders'], subcollections: false });
 ```
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `app` | | An initialized firebase-admin app. Overrides `projectId` and `credentials` |
-| `projectId` | from credentials | Firebase project id |
-| `credentials` | ADC | Path to a service account JSON file |
-| `databaseId` | `(default)` | Firestore database id |
-| `collections` | all root collections | Collection paths to export |
-| `subcollections` | `true` | Export subcollections recursively |
-| `onDocument` | | Callback with the path of each exported document |
+| Option           | Default              | Description                                                                |
+| ---------------- | -------------------- | -------------------------------------------------------------------------- |
+| `app`            |                      | An initialized firebase-admin app. Overrides `projectId` and `credentials` |
+| `projectId`      | from credentials     | Firebase project id                                                        |
+| `credentials`    | ADC                  | Path to a service account JSON file                                        |
+| `databaseId`     | `(default)`          | Firestore database id                                                      |
+| `collections`    | all root collections | Collection paths to export                                                 |
+| `subcollections` | `true`               | Export subcollections recursively                                          |
+| `onDocument`     |                      | Callback with the path of each exported document                           |
 
 `encodeValue` / `decodeValue` / `encodeData` / `decodeData` are also exported if you need the codec on its own.
 
@@ -58,28 +58,33 @@ const data = await exportFirestore({ app, collections: ['users', 'users/ana/orde
 
 ```json
 {
-  "meta": {
-    "format": "firebase-firestore-export",
-    "version": 1,
-    "projectId": "my-project",
-    "databaseId": "(default)",
-    "exportedAt": "2024-05-17T09:30:05.123Z",
-    "documents": 3
-  },
-  "collections": {
-    "users": {
-      "ana": {
-        "data": {
-          "name": "Ana",
-          "born": { "__type__": "timestamp", "seconds": 100, "nanoseconds": 0, "iso": "1970-01-01T00:01:40.000Z" },
-          "friend": { "__type__": "reference", "path": "users/bob" }
-        },
-        "collections": {
-          "orders": { "o1": { "data": { "total": 10 } } }
+    "meta": {
+        "format": "firebase-firestore-export",
+        "version": 1,
+        "projectId": "my-project",
+        "databaseId": "(default)",
+        "exportedAt": "2024-05-17T09:30:05.123Z",
+        "documents": 3
+    },
+    "collections": {
+        "users": {
+            "ana": {
+                "data": {
+                    "name": "Ana",
+                    "born": {
+                        "__type__": "timestamp",
+                        "seconds": 100,
+                        "nanoseconds": 0,
+                        "iso": "1970-01-01T00:01:40.000Z"
+                    },
+                    "friend": { "__type__": "reference", "path": "users/bob" }
+                },
+                "collections": {
+                    "orders": { "o1": { "data": { "total": 10 } } }
+                }
+            }
         }
-      }
     }
-  }
 }
 ```
 
@@ -96,13 +101,13 @@ const data = await exportFirestore({ app, collections: ['users', 'users/ana/orde
 
 These packages are designed to work together:
 
-| Package | What it does |
-| --- | --- |
-| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export) | Export Authentication users to JSON |
-| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup) | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
-| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON |
-| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`) |
-| [firebase-backup](https://github.com/danilozano413/firebase-backup) | Full project backup and restore (uses all of the above) |
+| Package                                                                                 | What it does                                                                                |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export)           | Export Authentication users to JSON                                                         |
+| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
+| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
+| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
+| [firebase-backup](https://github.com/danilozano413/firebase-backup)                     | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 
