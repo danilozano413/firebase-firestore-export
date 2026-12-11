@@ -16,7 +16,9 @@ before(async () => {
     assert.ok(process.env.FIRESTORE_EMULATOR_HOST, 'run with "npm run test:emulator"');
     await firestore.recursiveDelete(firestore.collection('users'));
     await firestore.recursiveDelete(firestore.collection('settings'));
-    await firestore.doc('users/ana').set({ name: 'Ana', born: new Timestamp(100, 0), friend: firestore.doc('users/bob') });
+    await firestore
+        .doc('users/ana')
+        .set({ name: 'Ana', born: new Timestamp(100, 0), friend: firestore.doc('users/bob') });
     await firestore.doc('users/bob').set({ name: 'Bob', home: new GeoPoint(1, 2) });
     await firestore.doc('users/ana/orders/o1').set({ total: 10 });
     await firestore.doc('users/ghost/orders/o2').set({ total: 20 });
@@ -49,7 +51,15 @@ test('honours the collections and subcollections options', async () => {
 
 test('cli writes the export file', async () => {
     const file = join(tmpdir(), `firestore-export-${process.pid}.json`);
-    const { stderr } = await run(process.execPath, ['dist/cli.js', '-p', projectId, '-o', file, '--collections', 'settings']);
+    const { stderr } = await run(process.execPath, [
+        'dist/cli.js',
+        '-p',
+        projectId,
+        '-o',
+        file,
+        '--collections',
+        'settings'
+    ]);
     assert.match(stderr, /Exported 1 documents/);
     const data = JSON.parse(await readFile(file, 'utf8'));
     assert.equal(data.meta.format, 'firebase-firestore-export');

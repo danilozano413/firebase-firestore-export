@@ -7,7 +7,14 @@ import { decodeData, encodeData } from '../dist/index.js';
 const firestore = getFirestore(initializeApp({ projectId: 'demo-test' }, 'codec'));
 
 test('plain values are left untouched', () => {
-    const data = { text: 'a', number: 1.5, flag: true, nothing: null, list: [1, 'b', { c: 2 }], map: { deep: { x: 1 } } };
+    const data = {
+        text: 'a',
+        number: 1.5,
+        flag: true,
+        nothing: null,
+        list: [1, 'b', { c: 2 }],
+        map: { deep: { x: 1 } }
+    };
     assert.deepEqual(encodeData(data), data);
     assert.deepEqual(decodeData(encodeData(data), firestore), data);
 });
