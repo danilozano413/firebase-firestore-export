@@ -1,6 +1,6 @@
 {
     "name": "firebase-firestore-export",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Export Cloud Firestore collections (and subcollections) to a type-preserving JSON file. CLI and library.",
     "type": "module",
     "main": "dist/index.js",
